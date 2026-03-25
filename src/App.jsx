@@ -5,16 +5,13 @@ import Info from "./pages/Info"
 import Products from "./pages/Products"
 import Product from "./pages/Product"
 import NotFoundPage from "./pages/NotFoundPage"
-import BudgetContext from "./contexts/BudgetContext"
-import { useState } from "react"
+import { BudgetProvider } from "./contexts/BudgetContext"
 
 function App() {
 
-  const [maxPrice, setMaxPrice] = useState("");
-
   return (
     <>
-      <BudgetContext.Provider value={{ maxPrice, setMaxPrice }}>
+      <BudgetProvider>
         <BrowserRouter>
           <Routes>
             <Route element={<DefaultLayout />}>
@@ -26,7 +23,7 @@ function App() {
             </Route>
           </Routes>
         </BrowserRouter>
-      </BudgetContext.Provider>
+      </BudgetProvider>
     </>
   )
 }

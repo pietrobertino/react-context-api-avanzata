@@ -2,14 +2,13 @@ import axios from 'axios'
 import { useEffect, useState } from 'react'
 const api_url = "https://fakestoreapi.com/products"
 import { Link } from 'react-router-dom'
-import { useContext } from 'react'
-import BudgetContext from '../contexts/BudgetContext'
+import { useBudget } from '../contexts/BudgetContext'
 
 export default function Products() {
 
-    const { maxPrice } = useContext(BudgetContext);
+    const { maxPrice } = useBudget();
 
-    const [products, setProducts] = useState([])
+    const [products, setProducts] = useState([]);
 
     useEffect(() => {
         axios.get(api_url)

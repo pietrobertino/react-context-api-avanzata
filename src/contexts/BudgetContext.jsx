@@ -1,5 +1,25 @@
-import { createContext } from "react";
+import { createContext, useContext, useState } from "react";
 
 const BudgetContext = createContext();
 
-export default BudgetContext;
+function BudgetProvider({ children }) {
+
+    const [maxPrice, setMaxPrice] = useState("");
+
+    return (
+        <BudgetContext.Provider
+            value={{
+                maxPrice,
+                setMaxPrice
+            }}>
+            {children}
+        </BudgetContext.Provider>
+    )
+}
+
+function useBudget() {
+    const context = useContext(BudgetContext);
+    return context;
+}
+
+export { BudgetProvider, useBudget };

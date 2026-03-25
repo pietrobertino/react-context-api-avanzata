@@ -1,11 +1,10 @@
 import { NavLink } from "react-router-dom"
 import menu from "../data/Menu"
-import { useContext } from "react"
-import BudgetContext from "../contexts/BudgetContext"
+import { useBudget } from "../contexts/BudgetContext";
 
 export default function AppHeader() {
 
-    const { setMaxPrice, maxPrice } = useContext(BudgetContext);
+    const { setMaxPrice, maxPrice } = useBudget();
 
     return (
         <header>
